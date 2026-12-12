@@ -4,8 +4,9 @@
             --bg-secondary: #ffffff;
             --text-primary: #1e293b;
             --text-secondary: #64748b;
-            --gradient-start: #4f46e5; /* Indigo/Purple */
-            --gradient-end: #06b6d4;   /* Cyan/Blue */
+            --accent: #2563eb;       /* Primary Blue */
+            --accent-hover: #1d4ed8; /* Darker Blue (hover) */
+            --accent-text: #2563eb;  /* Blue for text, icons, borders */
             --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             --nav-bg: rgba(255, 255, 255, 0.8);
             --border-color: #e2e8f0;
@@ -21,6 +22,7 @@
             --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             --nav-bg: rgba(15, 23, 42, 0.8);
             --border-color: #334155;
+            --accent-text: #60a5fa;
         }
 
         /* --- BASE STYLES --- */
@@ -68,7 +70,7 @@
             transform: translateX(-50%);
             width: 60px;
             height: 4px;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background: var(--accent);
             border-radius: 2px;
         }
 
@@ -76,20 +78,21 @@
         .btn {
             display: inline-block;
             padding: 12px 30px;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background: var(--accent);
             color: #fff;
             text-decoration: none;
             border-radius: 30px;
             font-weight: 500;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
             transition: var(--transition);
             border: none;
             cursor: pointer;
         }
 
         .btn:hover {
+            background: var(--accent-hover);
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
         }
 
         /* --- NAVBAR --- */
@@ -112,9 +115,7 @@
         .logo {
             font-size: 1.5rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--accent-text);
             text-decoration: none;
         }
 
@@ -133,7 +134,7 @@
         }
 
         .nav-links a:hover {
-            color: var(--gradient-start);
+            color: var(--accent-text);
         }
 
         .theme-toggle {
@@ -187,9 +188,9 @@
         }
 
         .typing-text {
-            color: var(--gradient-start);
+            color: var(--accent-text);
             font-weight: 600;
-            border-right: 3px solid var(--gradient-start);
+            border-right: 3px solid var(--accent-text);
             animation: blink 0.7s infinite;
             white-space: nowrap;
         }
@@ -207,7 +208,7 @@
             object-fit: cover;
             border: 8px solid var(--bg-secondary);
             box-shadow: var(--card-shadow);
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background: var(--accent);
             padding: 4px;
         }
 
@@ -256,7 +257,7 @@
 
         .bar-inner {
             height: 100%;
-            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            background: var(--accent);
             border-radius: 10px;
             width: 0; /* Dynamic loading via JS */
             transition: width 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
@@ -290,15 +291,13 @@
 
         .project-card:hover {
             transform: translateY(-10px);
-            border-color: var(--gradient-start);
+            border-color: var(--accent-text);
         }
 
         .project-icon {
             font-size: 2.5rem;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--accent-text);
         }
 
         .project-card h3 {
@@ -369,8 +368,8 @@
         }
 
         .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--gradient-start);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            border-color: var(--accent-text);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
         .social-links {
@@ -395,7 +394,7 @@
         }
 
         .social-icon:hover {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            background: var(--accent);
             color: white;
             transform: translateY(-5px);
         }
@@ -465,7 +464,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background: var(--accent);
     color: #fff;
     text-decoration: none;
     padding: 12px 30px;
@@ -473,12 +472,13 @@
     font-weight: 500;
     font-size: 1rem;
     transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }
 
 .button:hover {
+    background: var(--accent-hover);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
 }
 
 /* --- SKILLS TABS (Technical / Soft) --- */
@@ -504,15 +504,15 @@
 }
 
 .skills-tab-btn:hover {
-    color: var(--gradient-start);
-    border-color: var(--gradient-start);
+    color: var(--accent-text);
+    border-color: var(--accent-text);
 }
 
 .skills-tab-btn.active {
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background: var(--accent);
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }
 
 /* --- SOFT SKILLS --- */
@@ -537,7 +537,7 @@
 
 .soft-skill-card:hover {
     transform: translateY(-8px);
-    border-color: var(--gradient-start);
+    border-color: var(--accent-text);
 }
 
 .soft-skill-icon {
@@ -550,7 +550,7 @@
     border-radius: 50%;
     font-size: 1.5rem;
     color: #fff;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background: var(--accent);
 }
 
 .soft-skill-card h3 {
@@ -574,7 +574,7 @@
     left: 50%;
     width: 360px;
     height: 360px;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background: linear-gradient(135deg, #1d4ed8, #60a5fa);
     border-radius: 62% 38% 55% 45% / 45% 55% 42% 58%;
     transform: translate(-50%, -50%) rotate(0deg);
     animation: blobRotate 12s linear infinite;
@@ -612,15 +612,13 @@
 
 .education-card:hover {
     transform: translateY(-10px);
-    border-color: var(--gradient-start);
+    border-color: var(--accent-text);
 }
 
 .education-icon {
     font-size: 2.2rem;
     margin-bottom: 15px;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-text);
 }
 
 .education-card h3 {
@@ -641,7 +639,7 @@
 }
 
 .education-address i {
-    color: var(--gradient-start);
+    color: var(--accent-text);
     margin-right: 5px;
 }
 
@@ -695,7 +693,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background: var(--accent);
     color: #fff;
     font-size: 1rem;
 }
@@ -751,4 +749,18 @@ footer {
     .footer-text {
         text-align: center;
     }
+}
+
+/* --- SCROLL PROGRESS LINE --- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-text);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 1001;
+    pointer-events: none;
 }

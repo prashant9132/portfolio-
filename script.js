@@ -1,4 +1,4 @@
-    // --- MOBILE NAV HAMBURGER MENU ---
+// --- MOBILE NAV HAMBURGER MENU ---
             const hamburger = document.getElementById('hamburger');
             const navLinks = document.querySelector('.nav-links');
 
@@ -108,3 +108,24 @@
             }, observerOptions);
 
             sections.forEach(section => observer.observe(section));
+
+            // --- SCROLL PROGRESS LINE ---
+            const scrollProgress = document.getElementById('scrollProgress');
+            let progressTicking = false;
+
+            function updateScrollProgress() {
+                const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+                scrollProgress.style.transform = 'scaleX(' + progress + ')';
+                progressTicking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!progressTicking) {
+                    window.requestAnimationFrame(updateScrollProgress);
+                    progressTicking = true;
+                }
+            }, { passive: true });
+            window.addEventListener('resize', updateScrollProgress);
+            window.addEventListener('load', updateScrollProgress);
+            updateScrollProgress();
