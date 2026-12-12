@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart License Print Checker | Prashant Shiwakoti</title>
+    <!-- Import PDF.js Library via standard Cloudflare CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <style>
+        :root {
+    --primary: #2563eb;
+    --secondary: #3b82f6;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+  
+
+    color:var(--text-dark);
+}
+
+.container{
+    width:100%;
+    max-width:650px;
+}
+
+.back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:rgb(0, 0, 0);
+    text-decoration:none;
+    margin-bottom:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.back-link:hover{
+    transform:translateX(-5px);
+}
+
+.checker-card{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(15px);
+
+    border-radius:24px;
+    padding:40px;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.15);
+
+    animation:fadeUp .6s ease;
+}
+
+h1{
+    text-align:center;
+    font-size:2rem;
+    margin-bottom:10px;
+    color:var(--text-dark);
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--text-light);
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:.95rem;
+    font-weight:600;
+    color:var(--text-dark);
+}
+
+select,
+input{
+    width:100%;
+    padding:14px 16px;
+    border:2px solid #e2e8f0;
+    border-radius:14px;
+    font-size:1rem;
+    background:#fff;
+
+    transition:.3s;
+}
+
+select:focus,
+input:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+    outline:none;
+}
+
+.btn-search{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn-search:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(37,99,235,.35);
+}
+
+.btn-search:active{
+    transform:scale(.98);
+}
+
+.status-box{
+    margin-top:25px;
+    padding:20px;
+    border-radius:16px;
+    text-align:center;
+    font-weight:600;
+    display:none;
+    animation:fadeUp .4s ease;
+}
+
+.status-loading{
+    background:#eff6ff;
+    border:1px solid #93c5fd;
+    color:#1d4ed8;
+}
+
+.status-printed{
+    background:#f0fdf4;
+    border:1px solid #86efac;
+    color:#15803d;
+}
+
+.status-notfound{
+    background:#fef2f2;
+    border:1px solid #fca5a5;
+    color:#b91c1c;
+}
+
+.spinner{
+    width:30px;
+    height:30px;
+    margin:0 auto 12px;
+
+    border:3px solid #dbeafe;
+    border-top:3px solid var(--primary);
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+
+    .checker-card{
+        padding:25px;
+    }
+
+    h1{
+        font-size:1.6rem;
+    }
+
+    .subtitle{
+        font-size:.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
+    
+    <div class="checker-card">
+        <h1>Smart License Print Status</h1>
+        <p class="subtitle">Select your distribution office and enter your details to search the printed ledger.</p>
+        
+        <div class="form-group">
+            <label for="districtSelect">Select Transport Management Office</label>
+            <select id="districtSelect">
+                <option value="lahan.pdf">Lahan Office Ledger</option>
+                <option value="chitwan.pdf">Chitwan Office Ledger</option>
+                <option value="kalaiya.pdf">Kalaiya Office Ledger</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="searchInput">License Number or Applicant ID</label>
+            <input type="text" id="searchInput" placeholder="e.g., 01-06-00000000 or 12345678" required>
+        </div>
+
+        <button class="btn-search" onclick="searchLicense()">Check Print Status</button>
+
+        <!-- Dynamic Status Notification Boxes -->
+        <div id="statusLoading" class="status-box status-loading">
+            <div class="spinner"></div>
+            Searching through the official PDF ledger... Please wait.
+        </div>
+        
+        <div id="statusPrinted" class="status-box status-printed">
+            🎉 Congratulations! Your Smart Card Driving License has been PRINTED and is ready for pickup at the selected office.
+        </div>
+
+        <div id="statusNotFound" class="status-box status-notfound">
+            ❌ Not Found. Your license record is not in this specific printed batch. Please double-check your ID or try another ledger.
+        </div>
+    </div>
+</div>
+
+<script src="script1.js"></script>
+
+</body>
+</html>
